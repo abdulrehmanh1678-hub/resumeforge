@@ -1,0 +1,13 @@
+{
+  "name": "ResumeForge",
+  "short_name": "ResumeForge",
+  "description": "Private, ATS-friendly resume builder that runs in your browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef1f6",
+  "theme_color": "#1f5fbf",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

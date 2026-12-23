@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>ResumeForge: free, private resume builder</title>
+  <meta name="description" content="Build an ATS-friendly resume in your browser with live preview, three templates, a resume checker, job description matching and PDF export. No sign-up; your data never leaves your device.">
+  <meta name="theme-color" content="#1f5fbf">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/resume.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#pane-edit">Skip to the editor</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="5" y="3" width="22" height="26" rx="3"/><path d="M10 10h12M10 15h12M10 20h7"/></svg>
+      <span class="brand-name">ResumeForge</span>
+    </div>
+    <div id="toolbar" class="toolbar" role="toolbar" aria-label="Resume actions">
+      <button type="button" class="btn btn-quiet" id="btn-undo" data-command="undo" aria-keyshortcuts="Control+Z" disabled>Undo</button>
+      <button type="button" class="btn btn-quiet" id="btn-redo" data-command="redo" aria-keyshortcuts="Control+Shift+Z" disabled>Redo</button>
+      <span class="toolbar-gap" aria-hidden="true"></span>
+      <button type="button" class="btn" data-command="import">Import</button>
+      <button type="button" class="btn" data-command="export-json">Export JSON</button>
+      <details class="menu">
+        <summary class="btn">More</summary>
+        <div class="menu-list">
+          <button type="button" class="menu-item" data-command="copy-text">Copy as plain text</button>
+          <button type="button" class="menu-item" data-command="export-md">Download Markdown</button>
+          <button type="button" class="menu-item" data-command="sample">Load example resume</button>
+          <button type="button" class="menu-item" data-command="new">Start a blank resume</button>
+        </div>
+      </details>
+      <button type="button" class="btn btn-primary" data-command="print" aria-keyshortcuts="Control+P">Download PDF</button>
+    </div>
+    <input type="file" id="file-import" accept=".json,application/json" hidden>
+  </header>
+
+  <nav class="view-tabs" aria-label="Choose a view">
+    <button type="button" class="tab" data-view="edit" aria-pressed="true">Edit</button>
+    <button type="button" class="tab" data-view="preview" aria-pressed="false">Preview</button>
+    <button type="button" class="tab" data-view="check" aria-pressed="false">Check</button>
+  </nav>
+
+  <main class="layout">
+    <section id="pane-edit" class="pane pane-edit" aria-label="Editor" tabindex="-1">
+      <form id="resume-form" class="resume-form" autocomplete="on" novalidate>
+        <details class="panel panel-design">
+          <summary><span class="panel-title">Design and layout</span></summary>
+          <div class="panel-body" id="design"></div>
+        </details>
+        <div id="editor"></div>
+      </form>
+      <p class="privacy-note">Your resume is saved only in this browser. Nothing is uploaded.</p>
+    </section>
+
+    <section id="pane-preview" class="pane pane-preview" aria-label="Preview">
+      <div class="preview-bar">
+        <span id="page-count" class="page-count">About 1 page</span>
+        <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
+      </div>
+      <div id="page-frame" class="page-frame">
+        <div id="page" class="page size-a4"></div>
+      </div>
+    </section>
+
+    <aside id="pane-check" class="pane pane-check" aria-label="Resume check">
+      <h2 class="pane-heading">Resume check</h2>
+      <div id="checks"></div>
+      <h2 class="pane-heading">Match a job</h2>
+      <label for="job-description" class="field-label">Paste a job description</label>
+      <textarea id="job-description" rows="6" placeholder="Paste the job ad here. It stays on your device."></textarea>
+      <div id="match" aria-live="polite"></div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

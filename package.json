@@ -1,0 +1,24 @@
+{
+  "name": "resumeforge",
+  "version": "1.0.0",
+  "description": "Private, ATS-friendly resume builder with live preview, templates, a resume checker and PDF export. Runs entirely in the browser.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-exclude=tests/**",
+    "lint": "eslint .",
+    "check": "node scripts/check-sw.js"
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.0.0",
+    "globals": "^17.0.0",
+    "jsdom": "^31.3.0"
+  }
+}
