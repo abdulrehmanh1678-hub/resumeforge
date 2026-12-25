@@ -39,7 +39,8 @@
 .resume .label { margin-top: 0.15em; font-size: 1.15em; color: #333; }
 .resume .contact { display: flex; flex-wrap: wrap; gap: 0.1em 0; margin-top: 0.45em; padding: 0; list-style: none; font-size: 0.95em; color: #333; }
 .resume .contact li { margin: 0; }
-.resume .contact li + li::before { content: "·"; margin: 0 0.5em; color: #888; }
+/* After the item, so that a line that wraps never starts with a dot. */
+.resume .contact li:not(:last-child)::after { content: "·"; margin: 0 0.5em; color: #888; }
 
 .resume-section { margin-top: 1em; }
 .resume-section h2 {

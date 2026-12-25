@@ -1,6 +1,6 @@
 // Service worker: caches the app shell so ResumeForge works offline.
 // Bump CACHE when files change so visitors get the new version.
-const CACHE = 'resumeforge-v1';
+const CACHE = 'resumeforge-v2';
 const FILES = [
   './',
   './index.html',

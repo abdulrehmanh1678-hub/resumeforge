@@ -141,7 +141,7 @@ function listEditor(listPath, items) {
 }
 
 function panel(id, title, body, open, count) {
-  const badge = typeof count === 'number' ? ` <span class="count" aria-label="${count} items">${count}</span>` : '';
+  const badge = typeof count === 'number' ? ` <span class="count" aria-label="${count} ${count === 1 ? 'item' : 'items'}">${count}</span>` : '';
   return `<details class="panel" data-panel="${id}"${open ? ' open' : ''}>
   <summary><span class="panel-title">${e(title)}</span>${badge}</summary>
   <div class="panel-body">${body}</div>

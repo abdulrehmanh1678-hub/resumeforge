@@ -67,7 +67,7 @@ To run the tests you need Node.js 22.22 or newer:
 
 ```bash
 npm ci
-npm test          # 83 unit, interface and accessibility tests
+npm test          # 84 unit, interface and accessibility tests
 npm run lint      # ESLint
 npm run coverage  # coverage report
 ```

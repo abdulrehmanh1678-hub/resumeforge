@@ -53,6 +53,13 @@ test('item buttons say which item they act on', () => {
   assert.equal(btn.getAttribute('aria-label'), 'Remove: Experience 1: Software Engineer at Northwind Logistics');
 });
 
+test('section counts read as English', () => {
+  const env = setup();
+  const labels = env.$$('.count').map((el) => el.getAttribute('aria-label'));
+  assert.ok(labels.includes('1 item') && labels.includes('2 items'), labels.join(', '));
+  assert.ok(!labels.includes('1 items'));
+});
+
 test('hints are linked to their fields', () => {
   const env = setup();
   for (const el of env.$$('[aria-describedby]')) {
